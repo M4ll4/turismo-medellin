@@ -20,9 +20,12 @@
   - **Regla de color (`resaltar`):**
     - Si `resaltar` tiene una ciudad: esa ciudad va en verdes (`#8FD0AE` y `#127A55`) y el resto en grises (`#D3CEC4` y `#77736B`); la leyenda coincide con los grises (`#D3CEC4` y `#77736B`).
     - Si `resaltar` es `None`: todas las ciudades van en verdes (`#8FD0AE` y `#127A55`) y la leyenda coincide con los verdes (`#8FD0AE` y `#127A55`).
-  - Fondo `#F6F1E7`, texto `#2B2B28`, sin cuadrícula ni eje Y visible, barras desde 0 con valor encima y coma decimal.
+  - Fondo `#F6F1E7`, tarjetas `#FAF7F1`, franja de título de tarjeta `#E9DFC9` (`CREMA_TITULO`), texto principal `#2B2B28`, textos secundarios/leyendas/fuentes `#4A4943` (`TEXTO_SECUNDARIO`).
+  - Sin cuadrícula ni eje Y visible, barras desde 0 con valor encima y coma decimal.
   - Orden fijo de ciudades: Medellín, Bogotá, Cartagena, Santa Marta.
-  - Título con margen izquierdo alineado con la leyenda, sin superposiciones, y fuente pequeña abajo (`RNT, diciembre de 2026`).
+  - En el dashboard, los títulos de tarjeta van en su franja `#E9DFC9` y la fuente (`RNT, diciembre de 2026`) va fuera de Plotly como pie de tarjeta para evitar solapamientos.
+  - Si una diferencia frente a otras ciudades es cero, mostrar `"Igual al resto"` (nunca `"-0,0"`).
+  - En cobertura, nunca redondear a `100,0 %` si existen registros sin dato (`fmt_cobertura`).
 
 ## Sobre los datos
 - El archivo CSV original se encuentra en `data/raw/`.

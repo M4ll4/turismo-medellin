@@ -97,3 +97,10 @@
 - **Cifras de verificación:** Medellín intacta: 9.796 alojamientos, 90,7 % en registros, 51,7 % en camas y 8,5 camas promedio (4,9 viviendas vs. 43,2 establecimientos). Bogotá corregida: cobertura en viviendas 99,98 % (con 2 sin dato, ya no 100,0 %). `AppTest` pasó sin errores en las 3 vistas y 4 ciudades.
 - **Problemas / hallazgos:** Se reemplazó `use_container_width=True` por `width="stretch"` para eliminar avisos de deprecación de Streamlit 1.69; app corriendo en `http://localhost:8501`.
 - **Siguiente paso:** Revisar visualmente el dashboard en el navegador y decidir si se aprueba para hacer commit y push.
+
+## 2026-12-30 — Ajustes visuales, "Todas las ciudades" y contraste en el dashboard
+- **Qué se hizo:** Se creó respaldo local `04b9af7` (sin push), se añadió `CREMA_TITULO = "#E9DFC9"` y `TEXTO_SECUNDARIO = "#4A4943"` en `src/estilo.py` y `AGENTS.md`, y se actualizó `app/app.py`: selector con texto oscuro sobre fondo claro, opción `"Todas las ciudades"` en las 3 vistas (calculada desde totales, sin "vs. otras" y todas en verde), títulos en franja `#E9DFC9`, fuentes fuera de Plotly como pie de tarjeta, escala ~20 % más compacta y `"Igual al resto"` cuando la diferencia es cero.
+- **Archivos cambiados:** `src/estilo.py`, `AGENTS.md`, `app/app.py`, `BITACORA.md`.
+- **Cifras de verificación:** `"Todas las ciudades"`: 40.556 alojamientos, 91,7 % registros, 54,6 % camas, 9,2 camas promedio. Medellín intacta: 9.796, 90,7 % y 51,7 %. `AppTest` pasó 15/15 combinaciones (3 vistas × 5 opciones), 0 ocurrencias de `-0,0`, `"Igual al resto"` verificado y 0 fuentes dentro de Plotly.
+- **Problemas / hallazgos:** Ninguno; servidor reiniciado en `http://localhost:8501`.
+- **Siguiente paso:** Revisar el dashboard al 100 % de zoom en el navegador y aprobar para commit final y push.
