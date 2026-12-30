@@ -90,3 +90,10 @@
 - **Cifras de verificación:** `app/resumen.csv` con 8 filas y 10 columnas agregadas (40.556 registros totales). Tarjetas de Medellín: 9.796 alojamientos, 90,7 % en registros y 51,7 % en camas. Nota de calidad: 613 sin capacidad y 769 inconsistentes (`habitaciones > camas`).
 - **Problemas / hallazgos:** Ninguno; el dashboard carga solo `app/resumen.csv` sin depender de `data/raw/` ni `data/processed/`.
 - **Siguiente paso:** Revisar el dashboard en el navegador y, con aprobación, hacer commit y push para publicarlo.
+
+## 2026-12-30 — Rediseño del dashboard tipo Power BI y respaldo local
+- **Qué se hizo:** Se verificó SHA-1 y remoto `M4ll4/turismo-medellin`, se creó el commit de respaldo local `f179bcb` (sin push), se extendió `src/resumen.py` (agregando `app/resumen_subcategorias.csv`) y `src/estilo.py` (dona, subcategorías, camas promedio y `fmt_cobertura`), y se rediseñó `app/app.py` con layout ancho, barra lateral verde oscuro, 3 vistas (`Resumen`, `Comparar ciudades`, `Calidad de datos`), selector de ciudad y tarjetas con sombra suave.
+- **Archivos cambiados:** `src/resumen.py`, `app/resumen.csv`, `app/resumen_subcategorias.csv`, `src/estilo.py`, `.streamlit/config.toml`, `app/app.py`, `BITACORA.md`.
+- **Cifras de verificación:** Medellín intacta: 9.796 alojamientos, 90,7 % en registros, 51,7 % en camas y 8,5 camas promedio (4,9 viviendas vs. 43,2 establecimientos). Bogotá corregida: cobertura en viviendas 99,98 % (con 2 sin dato, ya no 100,0 %). `AppTest` pasó sin errores en las 3 vistas y 4 ciudades.
+- **Problemas / hallazgos:** Se reemplazó `use_container_width=True` por `width="stretch"` para eliminar avisos de deprecación de Streamlit 1.69; app corriendo en `http://localhost:8501`.
+- **Siguiente paso:** Revisar visualmente el dashboard en el navegador y decidir si se aprueba para hacer commit y push.
