@@ -83,3 +83,10 @@
 - **Cifras de verificación:** Formato confirmado `sha1`; mismos 9 archivos rastreados (`data/raw/`, `data/processed/` y `.venv/` excluidos).
 - **Problemas / hallazgos:** Ninguno; cambio preventivo para evitar incompatibilidades futuras con repositorios SHA-256.
 - **Siguiente paso:** Construir el dashboard interactivo en Streamlit dentro de `app/` reutilizando `src/estilo.py`.
+
+## 2026-12-30 — Creación del dashboard minimalista en Streamlit (`app/`)
+- **Qué se hizo:** Se creó `src/resumen.py` para generar la tabla agregada `app/resumen.csv` (8 filas por ciudad y categoría, sin filas individuales ni códigos), se configuró el tema en `.streamlit/config.toml`, se construyó `app/app.py` reutilizando `src/estilo.py` y se ejecutó en local (`http://localhost:8501`).
+- **Archivos cambiados:** `src/resumen.py`, `app/resumen.csv`, `.streamlit/config.toml`, `app/app.py`, `BITACORA.md`.
+- **Cifras de verificación:** `app/resumen.csv` con 8 filas y 10 columnas agregadas (40.556 registros totales). Tarjetas de Medellín: 9.796 alojamientos, 90,7 % en registros y 51,7 % en camas. Nota de calidad: 613 sin capacidad y 769 inconsistentes (`habitaciones > camas`).
+- **Problemas / hallazgos:** Ninguno; el dashboard carga solo `app/resumen.csv` sin depender de `data/raw/` ni `data/processed/`.
+- **Siguiente paso:** Revisar el dashboard en el navegador y, con aprobación, hacer commit y push para publicarlo.
