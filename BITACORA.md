@@ -125,3 +125,10 @@
 - **Cifras de verificación:** Repositorio sincronizado con `origin/main` en formato SHA-1; `data/raw/`, `data/processed/` y `.venv/` excluidos; 0 datos personales en el repositorio.
 - **Problemas / hallazgos:** Ninguno; la demo en línea quedó activa y accesible públicamente.
 - **Siguiente paso:** Compartir el repositorio y la demo en el portafolio / hoja de vida y LinkedIn.
+
+## 2026-12-30 — Documentación transparente de uso de IA (`PROMPTS.md`)
+- **Qué se hizo:** Se creó `PROMPTS.md` conservando la bitácora original de interacciones con IA (manteniendo la voz real del autor y la división de roles), se enlazó desde `README.md` y se subió a `main` en GitHub.
+- **Archivos cambiados:** `PROMPTS.md` (creado), `README.md` (editado), `BITACORA.md` (actualizado).
+- **Cifras de verificación:** 14 hitos documentados, 0 datos personales incluidos; repositorio sincronizado con `origin/main`.
+- **Problemas / hallazgos:** Ninguno.
+- **Siguiente paso:** Revisar el código y las cifras para dominarlos en entrevista, probar la demo con terceros y completar la sección "About" en GitHub.

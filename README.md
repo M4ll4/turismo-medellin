@@ -79,15 +79,17 @@ turismo-medellin/
 │   ├── limpieza.py                # Reparación de tildes, conversión numérica y anonimización
 │   ├── resumen.py                 # Generación de tablas agregadas para app/
 │   └── estilo.py                  # Paleta, tipografía Source Sans y funciones de gráficas
-├── BITACORA.md                    # Registro cronológico de decisiones y verificaciones
+├── BITACORA.md                    # Registro técnico cronológico y verificaciones
+├── PROMPTS.md                     # Bitácora transparente de interacciones con IA
 ├── requirements.txt               # Dependencias del proyecto
 └── README.md
 ```
 
-## Privacidad y reproducibilidad
+## Privacidad, trazabilidad y uso transparente de IA
 
 - El archivo fuente del RNT (`132.466` filas) contiene campos personales (NIT, razón social, direcciones, teléfonos y correos), por lo que **`data/raw/` y `data/processed/` están excluidos del repositorio** mediante `.gitignore`.
 - El dashboard lee únicamente `app/resumen.csv` y `app/resumen_subcategorias.csv`, que contienen **solo totales agregados** por ciudad, categoría y subcategoría (sin filas individuales, códigos RNT ni datos personales).
+- Todo el proceso está documentado de forma transparente: las decisiones técnicas y verificaciones numéricas están en [BITACORA.md](BITACORA.md), y el flujo real de trabajo humano + IA (quién hizo qué y qué decisiones dirigí) está en [PROMPTS.md](PROMPTS.md).
 
 ## Cómo ejecutar el dashboard en local (Windows)
 
