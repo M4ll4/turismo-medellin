@@ -118,3 +118,10 @@
 - **Cifras de verificación:** 0 datos personales ni códigos RNT en archivos rastreados; `data/raw/`, `data/processed/` y `.venv/` excluidos; Medellín 9.796 / 90,7 % / 51,7 % y Total 4 ciudades 40.556 / 91,7 % / 54,6 %.
 - **Problemas / hallazgos:** El despliegue en Streamlit Community Cloud requiere iniciar sesión con GitHub (`M4ll4`) en `share.streamlit.io` y pegar luego la URL pública en `README.md`.
 - **Siguiente paso:** Activar la demo en `https://share.streamlit.io` apuntando a `app/app.py` y agregar la URL pública al `README.md`.
+
+## 2026-12-30 — Demo en línea publicada y enlace agregado a `README.md`
+- **Qué se hizo:** Se actualizó `README.md` con el enlace público de la demo desplegada en Streamlit Community Cloud (`https://turismo-medellin-aqrma3jnttqyagevxlxw7k.streamlit.app`), se creó el commit final y se hizo `push` a `main`.
+- **Archivos cambiados:** `README.md`, `BITACORA.md`.
+- **Cifras de verificación:** Repositorio sincronizado con `origin/main` en formato SHA-1; `data/raw/`, `data/processed/` y `.venv/` excluidos; 0 datos personales en el repositorio.
+- **Problemas / hallazgos:** Ninguno; la demo en línea quedó activa y accesible públicamente.
+- **Siguiente paso:** Compartir el repositorio y la demo en el portafolio / hoja de vida y LinkedIn.

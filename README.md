@@ -8,7 +8,7 @@ Proyecto de portafolio de análisis de datos sobre la oferta de alojamiento tur�
 
 ## Demo interactiva en línea
 
-- **Aplicación en Streamlit:** *(pendiente de activar en [Streamlit Community Cloud](https://share.streamlit.io) usando el archivo principal `app/app.py` en la rama `main`)*
+- **Abrir dashboard en vivo:** [https://turismo-medellin-aqrma3jnttqyagevxlxw7k.streamlit.app](https://turismo-medellin-aqrma3jnttqyagevxlxw7k.streamlit.app)
 
 ### Vista general del dashboard
 
