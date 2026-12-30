@@ -104,3 +104,17 @@
 - **Cifras de verificación:** `"Todas las ciudades"`: 40.556 alojamientos, 91,7 % registros, 54,6 % camas, 9,2 camas promedio. Medellín intacta: 9.796, 90,7 % y 51,7 %. `AppTest` pasó 15/15 combinaciones (3 vistas × 5 opciones), 0 ocurrencias de `-0,0`, `"Igual al resto"` verificado y 0 fuentes dentro de Plotly.
 - **Problemas / hallazgos:** Ninguno; servidor reiniciado en `http://localhost:8501`.
 - **Siguiente paso:** Revisar el dashboard al 100 % de zoom en el navegador y aprobar para commit final y push.
+
+## 2026-12-30 — Fondo `#FAF8F3`, Plotly transparente, fuente `Source Sans` y redacción natural
+- **Qué se hizo:** Se creó respaldo local `a179b21` (sin push), se cambió el fondo general a `#FAF8F3` manteniendo `#E9DFC9` en las franjas de títulos (`src/estilo.py`, `.streamlit/config.toml`, `AGENTS.md`), se unificó la tipografía `Source Sans, sans-serif` (la misma que carga Streamlit) con `theme=None` y fondo transparente (`rgba(0,0,0,0)`) en todas las gráficas Plotly, se redujo la escala otro ~10 % cuidando legibilidad, se eliminó `"·"` de toda la interfaz y se reemplazó `"habitaciones > camas"` por `"más habitaciones que camas"`.
+- **Archivos cambiados:** `src/estilo.py`, `.streamlit/config.toml`, `app/app.py`, `AGENTS.md`, `BITACORA.md`.
+- **Cifras de verificación:** `AppTest` pasó 15/15 combinaciones (3 vistas × 5 opciones) y 35 gráficas verificadas: 0 ocurrencias de `"·"`, 0 de `"habitaciones > camas"`, 100 % con fondo transparente y fuente `Source Sans, sans-serif` aplicada; Medellín 9.796 / 90,7 % / 51,7 % y Todas 40.556 / 91,7 % / 54,6 %.
+- **Problemas / hallazgos:** Se comprobó en el CSS estático de Streamlit que su fuente nativa es `Source Sans` (`SourceSansVF-Upright`) y se fijó `theme=None` en `st.plotly_chart` para que Streamlit no sobreescriba la fuente ni el fondo transparente.
+- **Siguiente paso:** Revisar el dashboard en `http://localhost:8501` y aprobar para commit final y push a GitHub.
+
+## 2026-12-30 — Capturas del dashboard, README de portafolio y publicación en GitHub
+- **Qué se hizo:** Se añadió soporte de parámetros URL en `app/app.py` (manteniendo `Resumen` y `Medellín` por defecto), se ajustó el ancho/altura de la tabla de `Calidad de datos` para mostrar las 8 filas sin recorte, se capturaron las 3 vistas en `assets/`, se redactó `README.md` con capturas y hallazgos verificados, y se hizo commit y push a `main`.
+- **Archivos cambiados:** `app/app.py`, `assets/dashboard_resumen.png`, `assets/dashboard_comparar.png`, `assets/dashboard_calidad.png`, `README.md`, `BITACORA.md`.
+- **Cifras de verificación:** 0 datos personales ni códigos RNT en archivos rastreados; `data/raw/`, `data/processed/` y `.venv/` excluidos; Medellín 9.796 / 90,7 % / 51,7 % y Total 4 ciudades 40.556 / 91,7 % / 54,6 %.
+- **Problemas / hallazgos:** El despliegue en Streamlit Community Cloud requiere iniciar sesión con GitHub (`M4ll4`) en `share.streamlit.io` y pegar luego la URL pública en `README.md`.
+- **Siguiente paso:** Activar la demo en `https://share.streamlit.io` apuntando a `app/app.py` y agregar la URL pública al `README.md`.

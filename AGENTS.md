@@ -20,10 +20,12 @@
   - **Regla de color (`resaltar`):**
     - Si `resaltar` tiene una ciudad: esa ciudad va en verdes (`#8FD0AE` y `#127A55`) y el resto en grises (`#D3CEC4` y `#77736B`); la leyenda coincide con los grises (`#D3CEC4` y `#77736B`).
     - Si `resaltar` es `None`: todas las ciudades van en verdes (`#8FD0AE` y `#127A55`) y la leyenda coincide con los verdes (`#8FD0AE` y `#127A55`).
-  - Fondo `#F6F1E7`, tarjetas `#FAF7F1`, franja de título de tarjeta `#E9DFC9` (`CREMA_TITULO`), texto principal `#2B2B28`, textos secundarios/leyendas/fuentes `#4A4943` (`TEXTO_SECUNDARIO`).
+  - Fondo general `#FAF8F3`, tarjetas `#FFFFFF`, franja de título de tarjeta `#E9DFC9` (`CREMA_TITULO`), texto principal `#2B2B28`, textos secundarios/leyendas/fuentes `#4A4943` (`TEXTO_SECUNDARIO`).
+  - Tipografía unificada en app y gráficas Plotly: `Source Sans, sans-serif` (`FUENTE_FAMILIA`), con fondo de Plotly transparente (`rgba(0,0,0,0)`) y `theme=None` en `st.plotly_chart` para respetar las esquinas redondeadas de cada tarjeta.
   - Sin cuadrícula ni eje Y visible, barras desde 0 con valor encima y coma decimal.
   - Orden fijo de ciudades: Medellín, Bogotá, Cartagena, Santa Marta.
   - En el dashboard, los títulos de tarjeta van en su franja `#E9DFC9` y la fuente (`RNT, diciembre de 2026`) va fuera de Plotly como pie de tarjeta para evitar solapamientos.
+  - En textos visibles no usar el separador `"·"` (redactar frases naturales) y usar siempre `"más habitaciones que camas"` en lugar de `"habitaciones > camas"`.
   - Si una diferencia frente a otras ciudades es cero, mostrar `"Igual al resto"` (nunca `"-0,0"`).
   - En cobertura, nunca redondear a `100,0 %` si existen registros sin dato (`fmt_cobertura`).
 

@@ -15,14 +15,18 @@ import plotly.graph_objects as go
 
 
 # Paleta oficial del proyecto
-FONDO = "#F6F1E7"
-FONDO_TARJETA = "#FAF7F1"
+FONDO = "#FAF8F3"
+FONDO_TARJETA = "#FFFFFF"
+FONDO_TRANSPARENTE = "rgba(0,0,0,0)"
 CREMA_TITULO = "#E9DFC9"
-BORDE_TARJETA = "#DFD6C5"
+BORDE_TARJETA = "#E5DFD0"
 BARRA_VERDE = "#0E5A3E"
 TEXTO = "#2B2B28"
 TEXTO_SECUNDARIO = "#4A4943"
 TEXTO_FUENTE = TEXTO_SECUNDARIO
+
+# Tipografía compartida con Streamlit (fuente Source Sans incluida en el entorno)
+FUENTE_FAMILIA = "Source Sans, sans-serif"
 
 # Tonos neutros (grises) y de acento (verdes)
 NEUTRO_CLARO = "#D3CEC4"
@@ -113,7 +117,7 @@ def aplicar_estilo_minimalista(
     mostrar_titulo: bool = True,
     mostrar_fuente: bool = True,
 ) -> go.Figure:
-    """Aplica fondo, sin cuadrícula ni eje Y visible, leyenda en #4A4943 y sin solapamientos."""
+    """Aplica estilo minimalista con fuente Source Sans, sin cuadrícula ni eje Y visible."""
     annotations = []
     if mostrar_fuente:
         annotations.append(
@@ -124,7 +128,7 @@ def aplicar_estilo_minimalista(
                 x=0.0,
                 y=-0.16,
                 showarrow=False,
-                font=dict(size=10.5, color=TEXTO_SECUNDARIO),
+                font=dict(family=FUENTE_FAMILIA, size=10.5, color=TEXTO_SECUNDARIO),
             )
         )
 
@@ -137,23 +141,23 @@ def aplicar_estilo_minimalista(
             y=0.95,
             yref="container",
             yanchor="top",
-            font=dict(family="Arial, sans-serif", size=17.5, color=TEXTO),
+            font=dict(family=FUENTE_FAMILIA, size=17, color=TEXTO),
         )
         if (mostrar_titulo and titulo)
         else None
     )
 
-    margen_sup = 96 if (mostrar_titulo and titulo) else 34
-    margen_inf = 62 if mostrar_fuente else 26
-    margen_izq = 36 if (mostrar_titulo and titulo) else 12
-    margen_der = 24 if (mostrar_titulo and titulo) else 12
+    margen_sup = 94 if (mostrar_titulo and titulo) else 32
+    margen_inf = 60 if mostrar_fuente else 24
+    margen_izq = 36 if (mostrar_titulo and titulo) else 10
+    margen_der = 24 if (mostrar_titulo and titulo) else 10
 
     fig.update_layout(
         paper_bgcolor=fondo,
         plot_bgcolor=fondo,
         separators=",.",
         title=title_cfg,
-        font=dict(family="Arial, sans-serif", size=11.5, color=TEXTO),
+        font=dict(family=FUENTE_FAMILIA, size=11.5, color=TEXTO),
         yaxis=dict(
             visible=False,
             showgrid=False,
@@ -167,7 +171,7 @@ def aplicar_estilo_minimalista(
             showline=True,
             linecolor=NEUTRO_CLARO,
             linewidth=1,
-            tickfont=dict(size=11.5, color=TEXTO),
+            tickfont=dict(family=FUENTE_FAMILIA, size=11.5, color=TEXTO),
         ),
         legend=dict(
             orientation="h",
@@ -177,8 +181,8 @@ def aplicar_estilo_minimalista(
             xanchor="left",
             x=0.0,
             title=None,
-            bgcolor="rgba(0,0,0,0)",
-            font=dict(size=11, color=TEXTO_SECUNDARIO),
+            bgcolor=FONDO_TRANSPARENTE,
+            font=dict(family=FUENTE_FAMILIA, size=11, color=TEXTO_SECUNDARIO),
             itemclick=False,
             itemdoubleclick=False,
         ),
@@ -237,7 +241,7 @@ def crear_barras_agrupadas(
             marker=dict(color=colores_1, line=dict(width=0)),
             text=txt_s1,
             textposition="outside",
-            textfont=dict(size=11, color=TEXTO),
+            textfont=dict(family=FUENTE_FAMILIA, size=11, color=TEXTO),
             customdata=hover_s1,
             hovertemplate=f"%{{x}}<br>{nombre_s1}: %{{customdata}}<extra></extra>",
             showlegend=False,
@@ -253,7 +257,7 @@ def crear_barras_agrupadas(
             marker=dict(color=colores_2, line=dict(width=0)),
             text=txt_s2,
             textposition="outside",
-            textfont=dict(size=11, color=TEXTO),
+            textfont=dict(family=FUENTE_FAMILIA, size=11, color=TEXTO),
             customdata=hover_s2,
             hovertemplate=f"%{{x}}<br>{nombre_s2}: %{{customdata}}<extra></extra>",
             showlegend=False,
@@ -266,7 +270,7 @@ def crear_barras_agrupadas(
             x=[None],
             y=[None],
             mode="markers",
-            marker=dict(symbol="square", size=10, color=leyenda_c1),
+            marker=dict(symbol="square", size=9.5, color=leyenda_c1),
             name=nombre_s1,
             hoverinfo="skip",
         )
@@ -276,7 +280,7 @@ def crear_barras_agrupadas(
             x=[None],
             y=[None],
             mode="markers",
-            marker=dict(symbol="square", size=10, color=leyenda_c2),
+            marker=dict(symbol="square", size=9.5, color=leyenda_c2),
             name=nombre_s2,
             hoverinfo="skip",
         )
@@ -297,11 +301,12 @@ def crear_dona_camas(
     camas_viv: int,
     camas_est: int,
     ciudad: str = "",
-    fondo: str = FONDO_TARJETA,
-    height: int = 290,
+    fondo: str = FONDO_TRANSPARENTE,
+    borde_dona: str = FONDO_TARJETA,
+    height: int = 248,
     mostrar_titulo: bool = False,
 ) -> go.Figure:
-    """Crea una gráfica de dona con la distribución de camas: viviendas vs. establecimientos."""
+    """Crea una gráfica de dona transparente con la distribución de camas por tipo."""
     total = camas_viv + camas_est
     pct_viv = 100.0 * camas_viv / total if total else 0.0
     pct_est = 100.0 - pct_viv
@@ -320,7 +325,7 @@ def crear_dona_camas(
             hole=0.64,
             sort=False,
             direction="clockwise",
-            marker=dict(colors=[ACENTO_OSCURO, NEUTRO_CLARO], line=dict(color=fondo, width=2.5)),
+            marker=dict(colors=[ACENTO_OSCURO, NEUTRO_CLARO], line=dict(color=borde_dona, width=2.5)),
             textinfo="none",
             customdata=hover_txt,
             hovertemplate="<b>%{label}</b><br>%{customdata}<extra></extra>",
@@ -336,7 +341,7 @@ def crear_dona_camas(
             y=0.95,
             yref="container",
             yanchor="top",
-            font=dict(family="Arial, sans-serif", size=15, color=TEXTO),
+            font=dict(family=FUENTE_FAMILIA, size=14.5, color=TEXTO),
         )
         if (mostrar_titulo and ciudad)
         else None
@@ -347,19 +352,19 @@ def crear_dona_camas(
         plot_bgcolor=fondo,
         separators=",.",
         title=title_cfg,
-        font=dict(family="Arial, sans-serif", size=11.5, color=TEXTO),
+        font=dict(family=FUENTE_FAMILIA, size=11.5, color=TEXTO),
         legend=dict(
             orientation="h",
             yanchor="top",
-            y=-0.04,
+            y=-0.05,
             xanchor="center",
             x=0.5,
-            bgcolor="rgba(0,0,0,0)",
-            font=dict(size=11, color=TEXTO_SECUNDARIO),
+            bgcolor=FONDO_TRANSPARENTE,
+            font=dict(family=FUENTE_FAMILIA, size=11, color=TEXTO_SECUNDARIO),
             itemclick=False,
             itemdoubleclick=False,
         ),
-        margin=dict(t=42 if mostrar_titulo else 14, b=38, l=12, r=12),
+        margin=dict(t=40 if mostrar_titulo else 10, b=36, l=10, r=10),
         height=height,
         annotations=[
             dict(
@@ -369,7 +374,7 @@ def crear_dona_camas(
                 xref="paper",
                 yref="paper",
                 showarrow=False,
-                font=dict(size=19, color=ACENTO_OSCURO),
+                font=dict(family=FUENTE_FAMILIA, size=18, color=ACENTO_OSCURO),
             )
         ],
     )
@@ -380,13 +385,11 @@ def crear_barras_subcategorias(
     df_sub: pd.DataFrame,
     ciudad: str | None = None,
     top_n: int = 6,
-    fondo: str = FONDO_TARJETA,
-    height: int = 265,
+    fondo: str = FONDO_TRANSPARENTE,
+    height: int = 226,
     mostrar_titulo: bool = False,
 ) -> go.Figure:
-    """Crea barras horizontales con las principales subcategorías.
-    Si `ciudad` es None, agrega las 4 ciudades juntas.
-    """
+    """Crea barras horizontales transparentes con las principales subcategorías."""
     if ciudad is None:
         sub = (
             df_sub.groupby(["categoria", "sub_categoria"], as_index=False)["registros"]
@@ -428,7 +431,7 @@ def crear_barras_subcategorias(
 
     pcts = [100.0 * r / total if total else 0.0 for r in sub_plot["registros"]]
     textos = [f" {fmt_entero(r)} ({fmt_pct(p)})" for r, p in zip(sub_plot["registros"], pcts)]
-    max_x = float(sub_plot["registros"].max()) * 1.48 if len(sub_plot) else 10
+    max_x = float(sub_plot["registros"].max()) * 1.50 if len(sub_plot) else 10
 
     fig = go.Figure()
     fig.add_trace(
@@ -439,7 +442,7 @@ def crear_barras_subcategorias(
             marker=dict(color=colores, line=dict(width=0)),
             text=textos,
             textposition="outside",
-            textfont=dict(size=10.8, color=TEXTO),
+            textfont=dict(family=FUENTE_FAMILIA, size=10.8, color=TEXTO),
             customdata=[f"{fmt_entero(r)} registros ({fmt_pct(p)})" for r, p in zip(sub_plot["registros"], pcts)],
             hovertemplate="<b>%{y}</b><br>%{customdata}<extra></extra>",
             showlegend=False,
@@ -452,7 +455,7 @@ def crear_barras_subcategorias(
             x=[None],
             y=[None],
             mode="markers",
-            marker=dict(symbol="square", size=9.5, color=ACENTO_OSCURO),
+            marker=dict(symbol="square", size=9, color=ACENTO_OSCURO),
             name="Viviendas",
             hoverinfo="skip",
         )
@@ -462,7 +465,7 @@ def crear_barras_subcategorias(
             x=[None],
             y=[None],
             mode="markers",
-            marker=dict(symbol="square", size=9.5, color=NEUTRO_OSCURO),
+            marker=dict(symbol="square", size=9, color=NEUTRO_OSCURO),
             name="Establecimientos",
             hoverinfo="skip",
         )
@@ -470,14 +473,14 @@ def crear_barras_subcategorias(
 
     title_cfg = (
         dict(
-            text=f"<b>Registros por subcategoría ({ciudad or '4 ciudades'})</b>",
+            text=f"<b>Registros por subcategoría en {ciudad or 'las 4 ciudades'}</b>",
             xref="paper",
             x=0.0,
             xanchor="left",
             y=0.95,
             yref="container",
             yanchor="top",
-            font=dict(family="Arial, sans-serif", size=15, color=TEXTO),
+            font=dict(family=FUENTE_FAMILIA, size=14.5, color=TEXTO),
         )
         if mostrar_titulo
         else None
@@ -488,9 +491,9 @@ def crear_barras_subcategorias(
         plot_bgcolor=fondo,
         separators=",.",
         title=title_cfg,
-        font=dict(family="Arial, sans-serif", size=11, color=TEXTO),
+        font=dict(family=FUENTE_FAMILIA, size=11, color=TEXTO),
         xaxis=dict(visible=False, showgrid=False, zeroline=False, range=[0, max_x]),
-        yaxis=dict(showgrid=False, showline=False, tickfont=dict(size=11, color=TEXTO)),
+        yaxis=dict(showgrid=False, showline=False, tickfont=dict(family=FUENTE_FAMILIA, size=11, color=TEXTO)),
         legend=dict(
             orientation="h",
             yanchor="bottom",
@@ -498,12 +501,12 @@ def crear_barras_subcategorias(
             yref="paper",
             xanchor="left",
             x=0.0,
-            bgcolor="rgba(0,0,0,0)",
-            font=dict(size=10.8, color=TEXTO_SECUNDARIO),
+            bgcolor=FONDO_TRANSPARENTE,
+            font=dict(family=FUENTE_FAMILIA, size=10.8, color=TEXTO_SECUNDARIO),
             itemclick=False,
             itemdoubleclick=False,
         ),
-        margin=dict(t=72 if mostrar_titulo else 30, b=10, l=142, r=32),
+        margin=dict(t=68 if mostrar_titulo else 28, b=8, l=142, r=30),
         height=height,
     )
     return fig
@@ -513,8 +516,8 @@ def crear_barras_camas_promedio(
     prom_viv: float,
     prom_est: float,
     ciudad: str = "",
-    fondo: str = FONDO_TARJETA,
-    height: int = 265,
+    fondo: str = FONDO_TRANSPARENTE,
+    height: int = 226,
     mostrar_titulo: bool = False,
     mostrar_nota_interna: bool = False,
 ) -> go.Figure:
@@ -522,18 +525,18 @@ def crear_barras_camas_promedio(
     tipos = ["Viviendas<br>turísticas", "Establecimientos<br>de alojamiento"]
     valores = [prom_viv, prom_est]
     colores = [ACENTO_OSCURO, NEUTRO_OSCURO]
-    max_y = max(valores) * 1.24 if max(valores) > 0 else 10
+    max_y = max(valores) * 1.25 if max(valores) > 0 else 10
 
     fig = go.Figure(
         go.Bar(
             x=tipos,
             y=valores,
-            width=0.44,
+            width=0.42,
             marker=dict(color=colores, line=dict(width=0)),
             text=[f"<b>{fmt_num(v, 1)}</b>" for v in valores],
             textposition="outside",
-            textfont=dict(size=12.5, color=TEXTO),
-            customdata=[f"{fmt_num(v, 1)} camas/registro" for v in valores],
+            textfont=dict(family=FUENTE_FAMILIA, size=12, color=TEXTO),
+            customdata=[f"{fmt_num(v, 1)} camas por registro" for v in valores],
             hovertemplate="<b>%{x}</b><br>%{customdata}<extra></extra>",
             showlegend=False,
             cliponaxis=False,
@@ -551,20 +554,20 @@ def crear_barras_camas_promedio(
                 x=0.0,
                 y=-0.22,
                 showarrow=False,
-                font=dict(size=11, color=TEXTO_SECUNDARIO),
+                font=dict(family=FUENTE_FAMILIA, size=11, color=TEXTO_SECUNDARIO),
             )
         )
 
     title_cfg = (
         dict(
-            text=f"<b>Camas promedio por tipo ({ciudad or '4 ciudades'})</b>",
+            text=f"<b>Camas promedio por tipo en {ciudad or 'las 4 ciudades'}</b>",
             xref="paper",
             x=0.0,
             xanchor="left",
             y=0.95,
             yref="container",
             yanchor="top",
-            font=dict(family="Arial, sans-serif", size=15, color=TEXTO),
+            font=dict(family=FUENTE_FAMILIA, size=14.5, color=TEXTO),
         )
         if mostrar_titulo
         else None
@@ -575,16 +578,16 @@ def crear_barras_camas_promedio(
         plot_bgcolor=fondo,
         separators=",.",
         title=title_cfg,
-        font=dict(family="Arial, sans-serif", size=11.5, color=TEXTO),
+        font=dict(family=FUENTE_FAMILIA, size=11.5, color=TEXTO),
         yaxis=dict(visible=False, showgrid=False, zeroline=False, range=[0, max_y], rangemode="tozero"),
         xaxis=dict(
             showgrid=False,
             showline=True,
             linecolor=NEUTRO_CLARO,
             linewidth=1,
-            tickfont=dict(size=11.2, color=TEXTO),
+            tickfont=dict(family=FUENTE_FAMILIA, size=11.2, color=TEXTO),
         ),
-        margin=dict(t=64 if mostrar_titulo else 22, b=56 if mostrar_nota_interna else 36, l=18, r=18),
+        margin=dict(t=60 if mostrar_titulo else 20, b=54 if mostrar_nota_interna else 34, l=16, r=16),
         height=height,
         annotations=annotations,
     )
